@@ -42,5 +42,5 @@ Exemplos: *File Server* (Servidor de Arquivos), *Print Server* (Servidor de Impr
 
 ## 👨‍💻 Autor & Suporte
 
-Desenvolvido pela equipe de Infraestrutura e Redes HSP (**HSP Infrastructure & Network Team**).
+Desenvolvido pela equipe de Infraestrutura e Redes (**Infrastructure & Network Team**).
 Licenciado sob os termos da licença [MIT](LICENSE).
