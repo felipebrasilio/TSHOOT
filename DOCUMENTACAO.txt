@@ -1,0 +1,67 @@
+================================================================================
+           TSHOOT DE REDE - GUIA E DOCUMENTACAO DE CONFIGURACAO
+================================================================================
+
+1. O QUE O SCRIPT FAZ:
+-----------------------
+O Tshoot de Rede realiza um diagnostico completo de rede e conectividade da estacao
+de trabalho Windows. Ele executa automaticamente:
+- Coleta de Inventario de Hardware, Sistema Operacional, Dominio e Usuario Logado.
+- Inventario de Placas de Rede (IPs IPv4/IPv6, Mascara, Gateway, DNS, DHCP, MAC, SSID).
+- Teste de Conectividade com o Gateway Padrao (Perda de Pacotes % e Latencia).
+- Teste de Resolucao de Nomes DNS (Servidores Internos e Externos).
+- Teste de Saida WAN Internet (Google e Microsoft) e portas web 80 e 443.
+- Teste do Servidor de Arquivos (File Server / DataFile): Resolucao DNS -> Ping -> SMB 445.
+- Teste do Servidor de Impressao (Print Server): Resolucao DNS -> Ping -> RPC 135 -> SMB 445.
+- Abertura automatica e Captura de Tela (Print Screen) dos compartilhamentos acessiveis,
+  salvando nesta mesma pasta como:
+    * FileServer.png   (Print da pasta do File Server)
+    * PrintServer.png  (Print da pasta do Print Server)
+- Teste de Portas Corporativas (445, 135, 139, 53, 80, 443, 3389).
+- Rastreamento de Rota (Traceroute para 8.8.8.8).
+- Mecanismo de Diagnostico Inteligente apontando a causa raiz da falha.
+- Geracao de UM UNICO relatorio em arquivo .TXT salvo nesta mesma pasta.
+
+================================================================================
+
+2. TERMINOLOGIA CORRETA EM TI (SERVER vs SERVE):
+------------------------------------------------
+Em Tecnologia da Informacao (TI), a palavra correta em ingles para "Servidor" e:
+   SERVER (com "R" no final)
+Exemplos: File Server (Servidor de Arquivos), Print Server (Servidor de Impressao).
+
+================================================================================
+
+3. COMO EXECUTAR:
+-----------------
+1. Dê um DUPLO-CLIQUE no arquivo "Executar_Tshoot.bat".
+2. Digite "1" e pressione ENTER para iniciar os testes.
+3. O relatorio .TXT gerado ficara salvo nesta mesma pasta com o nome do hostname:
+   Tshoot_<HOSTNAME>.txt  (Exemplo: Tshoot_FELIPE.txt ou Tshoot_HSPPCD020001.txt)
+
+================================================================================
+
+4. ONDE ALTERAR O FILE SERVER (DATAFILE) E PRINT SERVER:
+---------------------------------------------------------
+Existem duas formas simples de alterar ou atualizar os servidores:
+
+OPCAO A: Pelo arquivo "TshootConfig.json" (Recomendado)
+- Abra o arquivo TshootConfig.json com o Bloco de Notas (Notepad).
+- Altere os caminhos dos servidores:
+
+  {
+    "DataFile": "\\\\meu-servidor-arquivos\\File_Server",
+    "PrintServer": "\\\\meu-servidor-impressao"
+  }
+
+- Salve o arquivo. O script passara a testar esses novos alvos imediatamente.
+
+
+OPCAO B: Pela Linha de Comando (PowerShell)
+- Abra o PowerShell nesta pasta e passe os parametros desejados:
+
+  .\TshootProHSP.ps1 -DataFile "\\servidor01\dados" -PrintServer "\\servidor01"
+
+================================================================================
+Suporte: HSP Infrastructure & Network Team
+================================================================================
